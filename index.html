@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Имя Фамилия — видеомонтажёр</title>
+<meta name="description" content="Портфолио видеомонтажёра: длинный и короткий формат.">
+<meta property="og:title" content="Имя Фамилия — видеомонтажёр">
+<meta property="og:description" content="Портфолио видеомонтажёра: длинный и короткий формат.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #101012;
+    --surface: #1a1a1d;
+    --text: #f2f2f0;
+    --muted: #8d8d92;
+    --line: #2a2a2e;
+    --radius: 10px;
+    --pad: clamp(20px, 5vw, 64px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { color-scheme: dark; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--pad); }
+
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 28px; padding-bottom: 28px;
+  }
+  .brand { font-weight: 600; letter-spacing: -0.01em; }
+  .links { display: flex; gap: 24px; color: var(--muted); font-size: 15px; }
+  .links a { transition: color .15s; }
+  .links a:hover { color: var(--text); }
+
+  .intro { padding-top: clamp(40px, 9vw, 112px); padding-bottom: clamp(40px, 7vw, 88px); }
+  .intro h1 {
+    font-size: clamp(40px, 8vw, 104px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    max-width: 14ch;
+  }
+  .intro p { margin-top: 24px; color: var(--muted); font-size: clamp(16px, 2vw, 20px); max-width: 46ch; }
+
+  section { padding-bottom: clamp(48px, 8vw, 104px); }
+  h2 {
+    font-size: 15px; font-weight: 500; color: var(--muted);
+    padding-bottom: 16px; margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .grid-long { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+  .grid-short { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+
+  .video { display: block; }
+  .frame {
+    position: relative; width: 100%; overflow: hidden;
+    background: var(--surface); border-radius: var(--radius);
+    border: 0; padding: 0; cursor: pointer; display: block;
+  }
+  .long .frame { aspect-ratio: 16 / 9; }
+  .short .frame { aspect-ratio: 9 / 16; }
+  .frame img, .frame iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; border: 0;
+  }
+  .frame img { transition: transform .4s ease, opacity .2s; }
+  .frame:hover img { transform: scale(1.02); opacity: .85; }
+  .play {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(16,16,18,.7); backdrop-filter: blur(6px);
+    display: grid; place-items: center;
+  }
+  .play::before {
+    content: ""; margin-left: 4px;
+    border-style: solid; border-width: 9px 0 9px 15px;
+    border-color: transparent transparent transparent var(--text);
+  }
+  .short .play { width: 52px; height: 52px; }
+  .caption { margin-top: 12px; font-size: 15px; }
+  .caption small { display: block; color: var(--muted); font-size: 14px; }
+
+  footer { border-top: 1px solid var(--line); padding-top: 48px; padding-bottom: 64px; }
+  footer h3 { font-size: clamp(28px, 5vw, 56px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+  .contacts { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .contacts a {
+    padding: 11px 20px; border: 1px solid var(--line); border-radius: 999px;
+    font-size: 15px; transition: background .15s, border-color .15s;
+  }
+  .contacts a:hover { background: var(--surface); border-color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <a class="brand" href="#">Имя Фамилия</a>
+    <nav class="links">
+      <a href="#long">Длинные</a>
+      <a href="#short">Короткие</a>
+      <a href="#contact">Связаться</a>
+    </nav>
+  </header>
+
+  <div class="intro">
+    <h1>Видеомонтажёр</h1>
+    <p>Монтирую длинные и короткие видео для авторов и брендов. Ниже — мои работы.</p>
+  </div>
+
+  <section id="long">
+    <h2>Длинные видео</h2>
+    <div class="grid-long" id="long-list"></div>
+  </section>
+
+  <section id="short">
+    <h2>Короткие видео</h2>
+    <div class="grid-short" id="short-list"></div>
+  </section>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <h3>Давайте работать вместе</h3>
+    <div class="contacts">
+      <a href="https://t.me/ВАШ_НИК" target="_blank" rel="noopener">Telegram</a>
+      <a href="mailto:ваша@почта.com">Почта</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ============================================================
+     КАК ДОБАВИТЬ РАБОТУ:
+     скопируйте одну строку { id: "...", title: "...", note: "..." }
+     и вставьте ниже, поменяв id (это кусочек после v= или /shorts/).
+     title и note можно оставить пустыми "".
+     ============================================================ */
+
+  const longVideos = [
+    { id: "8LSaSNHHNGE", title: "", note: "" },
+    // { id: "ДРУГОЙ_ID", title: "Название проекта", note: "Что делал" },
+  ];
+
+  const shortVideos = [
+    { id: "WCCQEGpVwTU", title: "", note: "" },
+    // { id: "ДРУГОЙ_ID", title: "", note: "" },
+  ];
+
+  function render(list, targetId, kind) {
+    const root = document.getElementById(targetId);
+    list.forEach(v => {
+      const item = document.createElement("div");
+      item.className = "video " + kind;
+
+      const btn = document.createElement("button");
+      btn.className = "frame";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "Смотреть видео" + (v.title ? ": " + v.title : ""));
+
+      const img = document.createElement("img");
+      img.loading = "lazy";
+      img.alt = v.title || "Превью видео";
+      img.src = "https://img.youtube.com/vi/" + v.id + "/maxresdefault.jpg";
+      img.onerror = () => { img.onerror = null; img.src = "https://img.youtube.com/vi/" + v.id + "/hqdefault.jpg"; };
+
+      const play = document.createElement("span");
+      play.className = "play";
+
+      btn.append(img, play);
+      btn.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?autoplay=1&rel=0";
+        iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        iframe.allowFullscreen = true;
+        iframe.title = v.title || "Видео";
+        btn.replaceChildren(iframe);
+        btn.style.cursor = "default";
+      }, { once: true });
+
+      item.append(btn);
+
+      if (v.title || v.note) {
+        const cap = document.createElement("div");
+        cap.className = "caption";
+        cap.textContent = v.title;
+        if (v.note) {
+          const s = document.createElement("small");
+          s.textContent = v.note;
+          cap.append(s);
+        }
+        item.append(cap);
+      }
+      root.append(item);
+    });
+  }
+
+  render(longVideos, "long-list", "long");
+  render(shortVideos, "short-list", "short");
+</script>
+</body>
+</html>
